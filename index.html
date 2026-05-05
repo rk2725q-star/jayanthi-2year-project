@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGIC & LUCK | Think, Guess & Win</title>
+    <meta name="description" content="A collection of minimalist logic and luck based games including Rock Paper Scissors, Guess the Number, and Paper Flash.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+</head>
+<body>
+    <nav class="main-nav" id="main-nav">
+        <div class="nav-container">
+            <div class="logo" id="home-btn">LOGIC & LUCK</div>
+            <div class="nav-links">
+                <button class="nav-item active" data-game="home">HUB</button>
+                <button class="nav-item" data-game="rps">RPS</button>
+                <button class="nav-item" data-game="guess">GUESS</button>
+                <button class="nav-item" data-game="flash">FLASH</button>
+            </div>
+            <div class="nav-actions">
+                <button class="icon-btn" title="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+                <button class="icon-btn" title="Profile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="content" id="app-container">
+        <!-- Home Screen -->
+        <section id="home-screen" class="view active">
+            <div class="hero-card">
+                <div class="hero-text">
+                    <h1>Think, Guess & Win</h1>
+                    <p>Engage in minimalist challenges designed to test your cognitive clarity and intuition. Select a game below to begin your sequence.</p>
+                    <button class="primary-btn" onclick="switchGame('rps')">Start Daily Sequence <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
+                </div>
+                <div class="hero-image">
+                    <img src="hero.png" alt="LOGIC & LUCK Premium Hero" id="hero-img">
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h2>ACTIVE MODULES</h2>
+                <span class="count">3 Available</span>
+            </div>
+
+            <div class="game-grid">
+                <div class="game-card" onclick="switchGame('rps')">
+                    <div class="game-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"></path><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"></path><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></svg>
+                    </div>
+                    <div class="game-info">
+                        <div class="game-title-row">
+                            <h3>Rock Paper Scissors</h3>
+                            <span class="badge">LOGIC</span>
+                        </div>
+                        <p>Outsmart your opponent in this classic game of predictive strategy.</p>
+                        <span class="text-link">PLAY NOW <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                    </div>
+                </div>
+
+                <div class="game-card" onclick="switchGame('guess')">
+                    <div class="game-icon">
+                        <div class="number-box">123</div>
+                    </div>
+                    <div class="game-info">
+                        <div class="game-title-row">
+                            <h3>Guess the Number</h3>
+                            <span class="badge">LUCK</span>
+                        </div>
+                        <p>Test your intuition by narrowing down the hidden numerical value within limited attempts.</p>
+                        <span class="text-link">PLAY NOW <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                    </div>
+                </div>
+
+                <div class="game-card" onclick="switchGame('flash')">
+                    <div class="game-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    </div>
+                    <div class="game-info">
+                        <div class="game-title-row">
+                            <h3>Paper Flash</h3>
+                            <span class="badge">SPEED</span>
+                        </div>
+                        <p>React instantly to visual cues. Precision and timing are your only allies here.</p>
+                        <span class="text-link">PLAY NOW <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rock Paper Scissors Game -->
+        <section id="rps-game" class="view">
+            <div class="game-container">
+                <div class="game-header">
+                    <button class="back-link" onclick="switchGame('home')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Back to Hub</button>
+                    <h2>Rock Paper Scissors</h2>
+                    <p id="rps-mode-text">Select game mode to begin.</p>
+                </div>
+
+                <!-- Mode Selection -->
+                <div id="rps-mode-selection" class="mode-selection">
+                    <button class="mode-btn" onclick="initGameMode('rps', 'bot')">
+                        <div class="mode-icon">🤖</div>
+                        <div class="mode-info">
+                            <h4>vs Bot</h4>
+                            <p>Challenge the AI</p>
+                        </div>
+                    </button>
+                    <button class="mode-btn" onclick="showLobby('rps')">
+                        <div class="mode-icon">👥</div>
+                        <div class="mode-info">
+                            <h4>vs Human</h4>
+                            <p>Play with a friend</p>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Multiplayer Lobby -->
+                <div id="rps-lobby" class="lobby-area" style="display: none;">
+                    <div class="lobby-tabs">
+                        <button class="tab-btn active" onclick="switchLobbyTab('rps', 'create')">Create</button>
+                        <button class="tab-btn" onclick="switchLobbyTab('rps', 'join')">Join</button>
+                    </div>
+                    <div id="rps-create-tab" class="tab-content">
+                        <div class="room-info">
+                            <label>Your Room ID:</label>
+                            <div class="id-display"><span id="rps-my-id">...</span> <button class="copy-btn" onclick="copyId('rps')">📋</button></div>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" id="rps-create-pass" placeholder="Set Room Password">
+                        </div>
+                        <button class="primary-btn full-width" onclick="createRoom('rps')">CREATE ROOM</button>
+                    </div>
+                    <div id="rps-join-tab" class="tab-content" style="display: none;">
+                        <div class="input-group">
+                            <input type="text" id="rps-join-id" placeholder="Enter Room ID">
+                            <input type="password" id="rps-join-pass" placeholder="Enter Password">
+                        </div>
+                        <button class="primary-btn full-width" onclick="joinRoom('rps')">JOIN ROOM</button>
+                    </div>
+                    <p class="lobby-status" id="rps-lobby-status">Waiting for connection...</p>
+                </div>
+
+                <!-- Game Content (Hidden until mode selected) -->
+                <div id="rps-content" style="display: none;">
+                    <div class="game-status">
+                        <div class="score-board">
+                            <div class="score-item">
+                                <span class="label" id="p1-label">YOU</span>
+                                <span class="value" id="user-score">0</span>
+                            </div>
+                            <div class="score-divider">:</div>
+                            <div class="score-item">
+                                <span class="label" id="p2-label">CPU</span>
+                                <span class="value" id="cpu-score">0</span>
+                            </div>
+                        </div>
+                        <div class="game-message" id="rps-message">Choose your move</div>
+                    </div>
+                    <div class="rps-choices" id="rps-controls">
+                        <button class="choice-btn" data-choice="rock">
+                            <div class="icon">🪨</div>
+                            <span>Rock</span>
+                        </button>
+                        <button class="choice-btn" data-choice="paper">
+                            <div class="icon">📄</div>
+                            <span>Paper</span>
+                        </button>
+                        <button class="choice-btn" data-choice="scissors">
+                            <div class="icon">✂️</div>
+                            <span>Scissors</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="game-footer" id="rps-footer" style="display: none;">
+                    <button class="secondary-btn" onclick="resetGame('rps')">Reset Score</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guess the Number Game -->
+        <section id="guess-game" class="view">
+            <div class="game-container">
+                <div class="game-header">
+                    <button class="back-link" onclick="switchGame('home')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Back to Hub</button>
+                    <h2>Guess the Number</h2>
+                    <p id="guess-mode-text">Select game mode to begin.</p>
+                </div>
+
+                <!-- Mode Selection -->
+                <div id="guess-mode-selection" class="mode-selection">
+                    <button class="mode-btn" onclick="initGameMode('guess', 'bot')">
+                        <div class="mode-icon">🤖</div>
+                        <div class="mode-info">
+                            <h4>vs Bot</h4>
+                            <p>Challenge the AI</p>
+                        </div>
+                    </button>
+                    <button class="mode-btn" onclick="showLobby('guess')">
+                        <div class="mode-icon">👥</div>
+                        <div class="mode-info">
+                            <h4>vs Human</h4>
+                            <p>Play with a friend</p>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Multiplayer Lobby -->
+                <div id="guess-lobby" class="lobby-area" style="display: none;">
+                    <div class="lobby-tabs">
+                        <button class="tab-btn active" onclick="switchLobbyTab('guess', 'create')">Create</button>
+                        <button class="tab-btn" onclick="switchLobbyTab('guess', 'join')">Join</button>
+                    </div>
+                    <div id="guess-create-tab" class="tab-content">
+                        <div class="room-info">
+                            <label>Your Room ID:</label>
+                            <div class="id-display"><span id="guess-my-id">...</span> <button class="copy-btn" onclick="copyId('guess')">📋</button></div>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" id="guess-create-pass" placeholder="Set Room Password">
+                        </div>
+                        <button class="primary-btn full-width" onclick="createRoom('guess')">CREATE ROOM</button>
+                    </div>
+                    <div id="guess-join-tab" class="tab-content" style="display: none;">
+                        <div class="input-group">
+                            <input type="text" id="guess-join-id" placeholder="Enter Room ID">
+                            <input type="password" id="guess-join-pass" placeholder="Enter Password">
+                        </div>
+                        <button class="primary-btn full-width" onclick="joinRoom('guess')">JOIN ROOM</button>
+                    </div>
+                    <p class="lobby-status" id="guess-lobby-status">Waiting for connection...</p>
+                </div>
+
+                <!-- Game Content -->
+                <div id="guess-content" style="display: none;">
+                    <div class="game-status">
+                        <div class="score-board" id="guess-score-board">
+                             <div class="score-item">
+                                <span class="label" id="guess-p1-label">YOU</span>
+                                <span class="value" id="guess-p1-attempts">10</span>
+                            </div>
+                        </div>
+                        <div class="game-message" id="guess-message">Enter your first guess</div>
+                    </div>
+                    <div class="guess-input-area" id="guess-controls">
+                        <input type="number" id="guess-input" placeholder="00" min="1" max="100">
+                        <button class="primary-btn" id="guess-btn">GUESS</button>
+                    </div>
+                    <div class="history-list" id="guess-history">
+                        <!-- History items will be added here -->
+                    </div>
+                </div>
+
+                <div class="game-footer" id="guess-footer" style="display: none;">
+                    <button class="secondary-btn" onclick="resetGame('guess')">New Game</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Paper Flash Game -->
+        <section id="flash-game" class="view">
+            <div class="game-container">
+                <div class="game-header">
+                    <button class="back-link" onclick="switchGame('home')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Back to Hub</button>
+                    <h2>Paper Flash</h2>
+                    <p id="flash-mode-text">Select game mode to begin.</p>
+                </div>
+
+                <!-- Mode Selection -->
+                <div id="flash-mode-selection" class="mode-selection">
+                    <button class="mode-btn" onclick="initGameMode('flash', 'bot')">
+                        <div class="mode-icon">🤖</div>
+                        <div class="mode-info">
+                            <h4>vs Bot</h4>
+                            <p>Challenge the AI</p>
+                        </div>
+                    </button>
+                    <button class="mode-btn" onclick="showLobby('flash')">
+                        <div class="mode-icon">👥</div>
+                        <div class="mode-info">
+                            <h4>vs Human</h4>
+                            <p>Play with a friend</p>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Multiplayer Lobby -->
+                <div id="flash-lobby" class="lobby-area" style="display: none;">
+                    <div class="lobby-tabs">
+                        <button class="tab-btn active" onclick="switchLobbyTab('flash', 'create')">Create</button>
+                        <button class="tab-btn" onclick="switchLobbyTab('flash', 'join')">Join</button>
+                    </div>
+                    <div id="flash-create-tab" class="tab-content">
+                        <div class="room-info">
+                            <label>Your Room ID:</label>
+                            <div class="id-display"><span id="flash-my-id">...</span> <button class="copy-btn" onclick="copyId('flash')">📋</button></div>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" id="flash-create-pass" placeholder="Set Room Password">
+                        </div>
+                        <button class="primary-btn full-width" onclick="createRoom('flash')">CREATE ROOM</button>
+                    </div>
+                    <div id="flash-join-tab" class="tab-content" style="display: none;">
+                        <div class="input-group">
+                            <input type="text" id="flash-join-id" placeholder="Enter Room ID">
+                            <input type="password" id="flash-join-pass" placeholder="Enter Password">
+                        </div>
+                        <button class="primary-btn full-width" onclick="joinRoom('flash')">JOIN ROOM</button>
+                    </div>
+                    <p class="lobby-status" id="flash-lobby-status">Waiting for connection...</p>
+                </div>
+
+                <!-- Game Content -->
+                <div id="flash-content" style="display: none;">
+                    <div class="game-status">
+                        <div class="best-time">Best Time: <span id="best-flash-time">--</span>s</div>
+                        <div class="game-message" id="flash-message">Wait for it...</div>
+                    </div>
+                    <div class="flash-area" id="flash-area">
+                        <div class="flash-target" id="flash-target">📄</div>
+                        <div class="start-overlay" id="flash-start-btn">
+                            <button class="primary-btn">START GAME</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-footer" id="flash-footer" style="display: none;">
+                    <button class="secondary-btn" onclick="resetGame('flash')">Clear Record</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 LOGIC & LUCK. Designed for Cognitive Clarity.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
